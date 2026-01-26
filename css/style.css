@@ -1,6 +1,8 @@
 @charset "utf-8";
 /*
 Theme Name: devcosmo
+Theme URI:    devcosmo.biz/
+Author:       equant
 */
 
 /*-------------------------------------------
@@ -14,6 +16,7 @@ body {
   color: #333;
   font-size: 1rem;
   font-family: "Helvetica Neue", Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo", sans-serif;
+  margin: 0;
 }
 
 .wrap {
@@ -31,9 +34,13 @@ a :hover {
 }
 
 img {
-  max-width: 100%;
+  max-width: 98%;
   height: auto;
-  
+  border-radius: 3px;
+}
+
+ul {
+  margin-top: 0;
 }
 
 li {
@@ -115,7 +122,6 @@ Logo
 /*-------------------------------------------
 Breadcrumb
 -------------------------------------------*/
-
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -154,6 +160,7 @@ nav ul {
   justify-content:center;
   list-style: none;
   padding-top: 12px;
+  font-family: "游明朝", YuMincho, "Hiragino Mincho ProN W3", "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "HG明朝E", serif;
 }
 
 .gnav-item:not(:last-child) {
@@ -186,7 +193,6 @@ nav ul {
 .gnav-item a:hover:after {
   width: 100%;
 }
-
 
 @media screen and (max-width: 1279px) {
   nav {
@@ -278,28 +284,64 @@ nav ul {
 }
 
 /*-------------------------------------------
+Breadcrumbs
+-------------------------------------------*/
+.breadcrumbsWrap{
+  max-width: 1280px;
+  margin: 0 auto;
+  margin-top: 30px;
+  padding: 0 16px;
+  font-size: 12px;
+  color: #777;
+  white-space: nowrap;
+  overflow-x: scroll;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.breadcrumbs{
+  display: flex;
+  align-items: center;
+}
+.breadcrumbs .home{
+    color: #777;
+}
+.breadcrumbs .arrow{
+  display: inline-block;
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-top: solid 1.5px #aaa;
+  border-right: solid 1.5px #aaa;
+  margin-right: 10px;
+  margin-left: 10px;
+  transform: rotate(45deg);
+}
+
+/*-------------------------------------------
 Contents
 -------------------------------------------*/
 #contents .container {
   display: flex;
   justify-content: space-between;
   max-width: 1280px;
-  padding: 0 16px;
+  padding: 16px;
   margin: 0 auto;
 }
 
 main {
-    width: 68%;
+    width: 64%;
 }
 
 main article {
   margin-bottom: 80px;
+  margin-right: 10px;
+  margin-left: 10px;
 }
 
 main .article-title {
   font-size: 1.6rem;
   font-family: "游明朝", YuMincho, "Hiragino Mincho ProN W3", "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "HG明朝E", serif;
-  margin: 20px 0px 15px 20px;
+  margin: 20px 0px 15px 15px;
   position: relative;
 }
 
@@ -384,14 +426,14 @@ main .text {
 .readmore a {
   color: #fff;
   border: solid 2px #14213D;
-  border-radius: 2px;
+  border-radius: 3px;
   background:#14213D;
   padding: 0.6em;
   transition: .4s;
 }
 
 .readmore a:hover {
-  border-radius: 2px;
+  border-radius: 3px;
   background:rgba(20, 33, 61, 0.9);
   padding: 0.6em;
 }
@@ -400,14 +442,41 @@ main .text {
   text-align: center;
 }
 
-  @media screen and ( max-width:1024px)  {
+/* 注意書き */
+
+main .notice {
+  margin: 2em;
+	padding:0.6em;
+	border: solid 2px #117781;/
+}
+
+main .notice h3 {
+  margin-top: 0.6em;
+  margin-left: 0.6em;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+
+main .notice p {
+  margin-top: 0.6em;
+  padding: 0.6em;
+  font-size: 0.96rem;
+}
+
+
+@media screen and ( max-width:1024px)  {
   #contents .container {
     flex-direction: column;
   }
 
   main {
-    width: 100%;
+    width: 96%;
     margin-top: 20px;
+  }
+
+  main .notice {
+    margin: 0em;
   }
 
 }
@@ -419,56 +488,96 @@ p {
   display: block;
   margin-block-start: 1.8em;
   margin-block-end: 1.8em;
-  margin-inline-start: 0px;
+  margin-inline-start: 0em;
   margin-inline-end: 0px;
   color: #333;
+  line-height: 1.64em;
 }
+
 
 h2.wp-block-heading {
+  font-size: 1.4em;
+  font-weight: 600;
+  margin: 30px 0px 30px 10px;
+  text-align: left;
   position: relative;
-  margin: 20px 0px;
 }
 
-h2.wp-block-heading:after {
-  content: "";
-  display: block;
-  height: 5px;
-  background: -webkit-linear-gradient(to right, #22c1c3, #F2F415);
-  background: linear-gradient(to right, #22c1c3, #F2F415);
+h2.wp-block-heading:before {
+  position: absolute;
+  content: " ";
+  background: #F2F415;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  top: 50%;
+  left: -15px;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  z-index: -1;
 }
 
 h2.wp-block-heading a {
-  font-size: 1.7rem;
   color: #333;
   text-decoration: none;
-}
+} 
 
 h3.wp-block-heading {
-  border-left: none;
-  border-right: none;
-  border-top: none;
-  border-bottom: solid 3px #FDA1B6;
-  font-size: 1.4rem;
-  margin: 20px 0px;
+   font-size: 1.3em;
+  font-weight: 540;
+  margin: 30px 0px 30px 20px;
+  text-align: left;
+  position: relative;
 }
 
+h3.wp-block-heading:before {
+  position: absolute;
+  content: " ";
+  background: #FDA1B6;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  left: -15px;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  z-index: -1;
+}
+
+h3.wp-block-heading a {
+  color: #333;
+  text-decoration: none;
+} 
 
 h4.wp-block-heading {
+   font-size: 1.1em;
+  font-weight: 600;
+  margin: 30px 0px 15px 25px;
+  text-align: left;
   position: relative;
-  padding: 0.25em 0;
-  font-size: 1.2rem;
 }
 
-h4.wp-block-heading:after {
-  content: "";
-  display: block;
-  height: 3px;
-  background: -webkit-linear-gradient(to right, rgb(34, 193, 195), transparent);
-  background: linear-gradient(to right, rgb(34, 193, 195), transparent);
+h4.wp-block-heading:before {
+  position: absolute;
+  content: " ";
+  background: #8cdfbc;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  left: -15px;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  z-index: -1;
 }
+
+h4.wp-block-heading a {
+  color: #333;
+  text-decoration: none;
+} 
 
 div.wp-block-image {
-  margin-top: 36px;
+  margin: 30px 20px 10px;
 }
 
 .wp-element-caption {
@@ -476,6 +585,17 @@ div.wp-block-image {
   font-size: 0.8rem;
 }
 
+@media screen and ( max-width:1024px)  {
+
+  div.wp-block-image {
+  margin: 10px;
+}
+
+}
+
+/*-------------------------------------------
+CUSTOM CSS
+-------------------------------------------*/
 
 .information-box {
   position: relative;
@@ -484,12 +604,36 @@ div.wp-block-image {
   background: #fff;
   border: 2px solid #117781;
   border-radius: 4px;
-  padding: 10px 20px;
+  padding: 5px 10px;
 }
 
-.information-box p {
-  font-size: 0.9rem;
 
+.info-tips {
+  position: relative;
+  display: block;
+  width:95%;
+  background: #F0F0F0;
+  border-radius: 4px;
+  padding: 5px 10px;
+  margin: 20px;;
+}
+
+p.info-tips {
+    display: block;
+    margin-block-start: 0.8em;
+    margin-block-end: 0.8em;
+    margin-inline-start: 0.8em;
+    margin-inline-end: 0px;
+    color: #333;
+    font-size: 0.9em;
+}
+
+.wp-element-caption {
+      margin-bottom: 0px;
+}
+
+.wp-block-button__link {
+     padding: calc(.5em + 2px) calc(1.2em + 2px);
 }
 
 /*-------------------------------------------
@@ -503,8 +647,8 @@ Sidebar
 #sidebar .side-title {
   font-size: 1.6rem;
   font-family: "Baskerville", "Baskerville Old Face", "Garamond", "Times New Roman", serif;
-  font-weight: 600;
-  margin: 10px 0px 20px 20px;
+  font-weight: 540;
+  margin: 30px 0px 20px 20px;
   text-align: left;
   position: relative;
 }
@@ -539,7 +683,7 @@ Sidebar
 #searchform {
   border: #14213D 1px solid;
   border-radius: 5px;
-  padding: 2px 2px 10px;
+  padding: 10px 2px 10px;
 }
 
 .side-item {
@@ -556,6 +700,29 @@ Sidebar
   text-align: left;
   text-decoration: none;
 }
+
+.author li {
+  display: inline-block;
+  margin: 8px 0;
+  padding: 4px;
+  border: none;
+}
+
+.archive {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.archive ul {
+  border-bottom: solid  1px #777;
+
+}
+.archive li {
+  font-size: 0.875rem;
+  border-top: solid  1px #777;
+  padding: 20px;
+  text-align: left;
+}
+
 
 @media screen and ( max-width:1024px) {
   #sidebar {
@@ -579,40 +746,67 @@ Sidebar
 }
 
 /*-------------------------------------------
-Pagenation
+Pagenation -page-numbers
 -------------------------------------------*/
-.pg-container {
-  text-align: center;
-  margin: 5px 0 30px;
+.page-numbers {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  list-style-position: inside;
+  list-style-type: none;
+  color: #14213D;
+  margin-bottom: 30px;
+  height: 60px;
 }
-.pg-block {
+.page-numbers li {
   display: inline-block;
+  font-size: 0.9rem;
 }
 
-.pg-block a {
-  color: #252525;
-  float: left;
-  padding: 8px 16px;
-  text-decoration: none;
-  transition: background-color .3s linear;
+.page-numbers a, .page-numbers span {
+  display: inline-block;
+  padding: 0 .5rem 0;
+  margin: 0 .5rem .2rem 0;
   border: 2px solid #14213D;
-  margin: 0 4px;
+  color: #14213D;
+  border-radius: 10%;  
+  width: 2.5rem;  
+  height: 2.5rem; 
+  text-align: center;  /* 中央配置 */
+  line-height: 2.5rem;  /* 縦中央配置 */
 }
 
-.pg-block a.active {
-  background-color: #14213D;
+.page-numbers a:hover {
+  background: rgba(20, 33, 61, 0.9);
+  border: 1px solid rgba(20, 33, 61, 0.9);
   color: #fff;
-  border: 1px solid #14213D;
 }
 
-.pg-block a:hover:not(.active) {background-color: #ddd;}
+/*-------------------------------------------
+post-list  single.php
+-------------------------------------------*/
+.post-link {
+  width: 300px;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+}
 
-@media screen and (max-width:768px) and ( max-width:1024px) {
-  .pg-container {
-    margin-bottom: 45px;
+@media screen and (max-width: 767px) {
+  .post-link {
+    width: 100%;
   }
 }
 
+/*-------------------------------------------
+page-title category.php 
+-------------------------------------------*/
+main .page-title {
+  border-bottom: solid 1px #777;
+  font-size: 1.75rem;
+  padding-bottom: 10px;
+  margin-bottom: 60px;
+}
 
 /*-------------------------------------------
 Hero-area bottom
@@ -712,20 +906,24 @@ footer {
   }
   
   #footer ul li {
-    margin: 0 0.5em;
+    float:left;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+    margin-top:  0.8em;
     font-size: 0.8rem;
     padding: 10px 0;
   }
-  
+
   #footer .list-item {
     line-height: 1;
   }
 
   #footer .footer-menu {
-   float:right;
-  }
+    float:right;
+   }
 
-  footer .copyright {
+  
+   footer .copyright {
     display: flex;
     justify-content: center; 
     margin-top: 5px;
@@ -741,8 +939,8 @@ footer {
     width:100%;
   }
   #footer .footer-menu {
-   display: none;
-   }
+    display: none;
+    }
 
 }
 
@@ -797,5 +995,41 @@ Go top
   border-right: 3px solid #14213D;
 }
 
+/*-------------------------------------------
+CONTACT7  CUSTOM
+-------------------------------------------*/
+
+#wpcf7-f148-p109-o1 input {
+  border: 1px solid #666;
+  border-radius: 3px;
+  min-width: 96%;
+  height: 3em;
+}
 
 
+#wpcf7-f148-p109-o1 textarea {
+  border: 1px solid #666;
+   border-radius: 3px;
+  min-width: 96%;
+  height: 12em;
+}
+
+#wpcf7-f148-p109-o1  [type=submit] {
+  cursor: pointer;
+  background-color: #333 ;
+  color: #fff;
+  border-radius: 3px;
+}
+
+/*-------------------------------------------
+USER ARGENT 
+-------------------------------------------*/
+input {
+  border-width: 0px;
+  padding-bottom: 5px;
+}
+
+button {
+  border-width: 0px;
+  background-color: #fff;
+}
